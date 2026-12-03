@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кирилл Поляков: ИТ-продукты, управление проектами, цифровая трансформация</title>
+<meta name="description" content="Портфолио Кирилла Полякова: 20 лет в ИТ, цифровые платформы для государства и бизнеса, единый расчётный центр ЖКХ, ИИ-сервисы, СКЗИ и академическое партнёрство.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#070A14;
+    --bg-soft:#0B1020;
+    --card:rgba(255,255,255,.038);
+    --card-hover:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.09);
+    --text:#E9EDF7;
+    --muted:#8B96B4;
+    --muted-2:#66708C;
+    --accent:#8B6CFF;
+    --accent-2:#2AD4EE;
+    --grad:linear-gradient(115deg,#8B6CFF 0%,#5B8CFF 45%,#2AD4EE 100%);
+    --radius:20px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:rgba(139,108,255,.35)}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  section{position:relative}
+
+  /* ---------- background ---------- */
+  .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .bg-fx::before{
+    content:"";position:absolute;inset:-10%;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'><g fill='none' stroke='%23ffffff' stroke-opacity='0.045' stroke-width='1'><path d='M300 120 L430 200 L430 350 L300 430 L170 350 L170 200 Z'/><path d='M760 90 L890 170 L890 320 L760 400 L630 320 L630 170 Z'/><path d='M980 520 L1110 600 L1110 750 L980 830 L850 750 L850 600 Z'/><path d='M380 700 L510 780 L510 930 L380 1010 L250 930 L250 780 Z'/><path d='M120 400 L250 480 L250 630 L120 710 L-10 630 L-10 480 Z'/></g><g fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'><path d='M430 200 L630 170'/><path d='M430 350 L630 320'/><path d='M890 320 L850 600'/><path d='M510 780 L630 320'/></g></svg>");
+    background-size:900px 900px;
+    opacity:.55;
+  }
+  .orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.32}
+  .orb-1{width:620px;height:620px;background:#4B2FD6;top:-260px;left:-180px}
+  .orb-2{width:520px;height:520px;background:#0E7A9E;top:8%;right:-220px;opacity:.28}
+  .orb-3{width:600px;height:600px;background:#3B2C8C;bottom:-300px;left:30%;opacity:.18}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(7,10,20,.55);
+    border-bottom:1px solid transparent;transition:background .3s,border-color .3s;
+  }
+  header.scrolled{background:rgba(7,10,20,.86);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.01em;font-size:16px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:11px;background:var(--grad);
+    display:grid;place-items:center;font-size:14px;font-weight:800;color:#0A0E18;
+  }
+  .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{
+    font-size:14px;font-weight:600;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    transition:background .2s,border-color .2s;
+  }
+  .nav-cta:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:168px 0 52px}
+  .hero-grid{display:grid;grid-template-columns:1.32fr .68fr;gap:48px;align-items:start;margin-bottom:40px}
+  .hero h1{font-size:clamp(38px,4.7vw,62px);max-width:15ch}
+  .hero .actions.hero-actions{margin-bottom:0}
+  .hero-copy{min-width:0}
+  .hero-photo{display:flex;justify-content:flex-end;align-items:flex-start}
+  .hero-photo img{width:100%;max-width:470px;height:auto;display:block}
+
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:13.5px;line-height:1.3;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;
+    background:rgba(255,255,255,.04);margin-bottom:28px;
+  }
+  .hero-tag .name{font-weight:700;color:var(--text)}
+  .hero-tag .sep{color:var(--accent-2)}
+
+  .vcard{
+    border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin:0 0 24px;
+    background:linear-gradient(160deg,rgba(139,108,255,.12),rgba(42,212,238,.05) 60%,rgba(255,255,255,.02));
+  }
+  .hero .kpi{margin-bottom:40px}
+  .hero-actions{margin-bottom:0}
+  .vcard .facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;margin:0;padding:0;border-top:0}
+  .vcard .facts li{display:block;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .vcard .facts li:last-child{grid-column:1/-1;border-bottom:0;padding-bottom:2px}
+  .vcard .facts .lbl{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .vcard .facts .val{display:block;font-weight:600;font-size:14.5px;line-height:1.35;text-align:left}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    background:rgba(255,255,255,.03);margin-bottom:34px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px var(--accent-2)}
+  h1{
+    font-size:clamp(42px,6.4vw,78px);line-height:1.04;letter-spacing:-.035em;
+    font-weight:800;margin:0 0 26px;max-width:19ch;
+  }
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:62ch;margin:0 0 44px}
+  .lead strong{color:var(--text);font-weight:600}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:74px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;
+    font-weight:600;font-size:15.5px;transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:var(--grad);color:#080B14;box-shadow:0 10px 34px rgba(99,102,241,.32)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(99,102,241,.44)}
+  .btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+  .kpi{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:var(--line);
+  }
+  .kpi-item{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:28px 26px}
+  .kpi-num{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .kpi-num span{font-size:18px;color:var(--accent-2);font-weight:700;margin-left:2px}
+  .kpi-label{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.4}
+
+  /* ---------- section head ---------- */
+  .sec{padding:52px 0}
+  .sec-head{max-width:760px;margin-bottom:54px}
+  .sec-tag{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);
+    font-weight:600;margin-bottom:16px;
+  }
+  h2{
+    font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-.03em;
+    font-weight:800;margin:0 0 18px;
+  }
+  .sec-head p{color:var(--muted);font-size:17.5px;margin:0;max-width:64ch}
+
+  /* ---------- about ---------- */
+  .about-grid{display:block}
+  .about-text{max-width:880px}
+  .about-text p{color:var(--muted);margin:0 0 18px;font-size:17px}
+  .about-text p strong{color:var(--text);font-weight:600}
+  .portrait{
+    border:1px solid var(--line);border-radius:24px;padding:34px;
+    background:linear-gradient(160deg,rgba(139,108,255,.14),rgba(42,212,238,.05) 55%,rgba(255,255,255,.02));
+    position:sticky;top:100px;
+  }
+  .monogram{
+    width:96px;height:96px;border-radius:26px;background:var(--grad);
+    display:grid;place-items:center;font-size:34px;font-weight:800;color:#080B14;margin-bottom:22px;
+    box-shadow:0 16px 40px rgba(91,140,255,.28);
+  }
+  .portrait h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+  .portrait .role{color:var(--muted);font-size:14.5px}
+  .facts{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .facts span:first-child{color:var(--muted)}
+  .facts span:last-child{text-align:right;font-weight:600}
+
+  /* ---------- directions ---------- */
+  .dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .dir{
+    border:1px solid var(--line);border-radius:var(--radius);padding:32px;
+    background:var(--card);transition:background .25s,border-color .25s,transform .25s;
+  }
+  .dir:hover{background:var(--card-hover);border-color:rgba(255,255,255,.18);transform:translateY(-3px)}
+  .dir-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .dir-icon{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:0;flex:none;
+    background:rgba(139,108,255,.13);border:1px solid rgba(139,108,255,.24);
+  }
+  .dir h3{margin:0;font-size:20px;letter-spacing:-.015em}
+  .dir p{margin:0;color:var(--muted);font-size:15.5px}
+  .dir p.dir-lead{color:var(--text);font-size:15.5px;font-weight:500;line-height:1.5;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+
+  /* ---------- cases ---------- */
+  .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .case{
+    position:relative;border:1px solid var(--line);border-radius:24px;padding:34px;
+    background:var(--card);overflow:hidden;transition:border-color .25s,background .25s;
+    display:flex;flex-direction:column;
+  }
+  .case::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(560px circle at 15% 0%,rgba(139,108,255,.16),transparent 62%);
+  }
+  .case:hover::after{opacity:1}
+  .case:hover{border-color:rgba(255,255,255,.18)}
+  .case-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+  .case-left{display:flex;align-items:center;gap:12px}
+  .logo{
+    height:44px;min-width:44px;padding:0 13px;border-radius:13px;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:linear-gradient(160deg,rgba(139,108,255,.28),rgba(42,212,238,.14));
+    border:1px solid rgba(139,108,255,.34);
+  }
+  .logo .num{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:rgba(214,206,255,.72);font-variant-numeric:tabular-nums}
+  .logo svg{width:21px;height:21px;display:block;flex:none}
+  .case-left .award{margin-bottom:0;font-size:11.5px;padding:5px 12px}
+  .case-idx{font-size:12.5px;letter-spacing:.12em;color:var(--muted-2);font-weight:600}
+  .tag{
+    font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#C9D2EC;
+    border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;
+    background:rgba(255,255,255,.05);white-space:nowrap;
+  }
+  .case h3{font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:0 0 14px}
+  .case p{color:var(--muted);font-size:15.5px;margin:0 0 22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .chip{
+    font-size:13px;padding:6px 12px;border-radius:9px;
+    background:rgba(42,212,238,.09);color:#9FE7F5;border:1px solid rgba(42,212,238,.18);
+  }
+  .chip.violet{background:rgba(139,108,255,.12);color:#D3C6FF;border-color:rgba(139,108,255,.22)}
+
+  /* ---------- products ---------- */
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .product{
+    border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    transition:border-color .25s,transform .25s;
+  }
+  .product:hover{border-color:rgba(255,255,255,.2);transform:translateY(-3px)}
+  .product.wide{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr}
+  .product.wide .product-visual{height:100%;min-height:280px;border-bottom:none;border-right:1px solid var(--line)}
+  .product-visual.p3{background:radial-gradient(120% 120% at 25% 10%,#1B4640 0%,#0B2430 55%,#070A14 100%)}
+  .product-visual.p4{background:radial-gradient(120% 120% at 30% 5%,#2B2A63 0%,#111634 55%,#070A14 100%)}
+  .product-visual{
+    height:230px;position:relative;display:flex;align-items:center;justify-content:center;
+    border-bottom:1px solid var(--line);overflow:hidden;
+  }
+  .product-visual.p1{background:radial-gradient(120% 120% at 20% 0%,#2A1B6B 0%,#0C1030 55%,#070A14 100%)}
+  .product-visual.p2{background:radial-gradient(120% 120% at 80% 0%,#0B3B52 0%,#0A1A2C 55%,#070A14 100%)}
+  .product-visual .hex{position:absolute;inset:0;opacity:.5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='%23ffffff' stroke-opacity='0.07'><path d='M120 10 L200 56 L200 148 L120 194 L40 148 L40 56 Z'/></g></svg>");
+    background-size:150px 150px;
+  }
+  .product-visual .pv-title{
+    position:relative;font-size:23px;font-weight:800;letter-spacing:-.025em;
+    text-align:center;padding:0 28px;line-height:1.2;color:#fff;
+  }
+  .product-visual .pv-sub{
+    position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;
+    letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)
+  }
+  .product-body{padding:30px}
+  .product-body p{color:var(--muted);font-size:15.5px;margin:0 0 18px}
+  .plist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px}
+  .plist li{font-size:14.5px;color:#C7CEE2;padding-left:22px;position:relative}
+  .plist li::before{
+    content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;
+    background:var(--grad);
+  }
+  .pnote{font-size:13px;color:var(--muted-2);border-top:1px solid var(--line);padding-top:16px}
+
+  /* ---------- stack ---------- */
+  .stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .about-extra .stack-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .about-extra .stack-card{padding:20px}
+  .about-extra .stack-card h4{margin-bottom:10px;font-size:13px}
+  .about-extra .tag2{font-size:12.5px;padding:5px 10px}
+  .about-extra .stack-card:last-child{grid-column:1 / -1}
+  .stack-card{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
+  .stack-card h4{margin:0 0 14px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);font-weight:600}
+  .stack-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+
+  /* ---------- recognition ---------- */
+  .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .rec{border:1px solid var(--line);border-radius:22px;padding:32px;background:var(--card)}
+  .rec h3{margin:0 0 20px;font-size:19px;letter-spacing:-.015em}
+  .rec ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .rec li{font-size:15px;color:var(--muted);padding-left:26px;position:relative;line-height:1.5}
+  .rec li::before{
+    content:"✦";position:absolute;left:0;top:0;color:var(--accent);font-size:13px;
+  }
+  .rec li b{color:var(--text);font-weight:600}
+
+  /* ---------- contact ---------- */
+  .contact{
+    border:1px solid var(--line);border-radius:28px;padding:64px;text-align:center;
+    background:
+      radial-gradient(80% 120% at 50% 0%,rgba(139,108,255,.18),transparent 60%),
+      linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  }
+  .contact h2{max-width:26ch;margin:0 auto 18px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 36px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .contact-meta{font-size:13.5px;color:var(--muted-2);letter-spacing:.02em}
+
+  footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 46px}
+  .foot{display:flex;justify-content:space-between;gap:20px;font-size:13.5px;color:var(--muted-2);flex-wrap:wrap}
+
+  /* ---------- reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .portrait{position:static}
+    .kpi{grid-template-columns:repeat(2,1fr)}
+    .stack-grid{grid-template-columns:1fr}
+    .contact{padding:44px 26px}
+  }
+  @media (max-width:820px){
+    .nav-links{display:none}
+    .dirs,.cases,.products,.rec-grid{grid-template-columns:1fr}
+    .hero{padding:132px 0 38px}
+    .sec{padding:38px 0}
+    .case,.product-body{padding:26px}
+    .product.wide{grid-template-columns:1fr}
+    .product.wide .product-visual{height:210px;min-height:0;border-right:none;border-bottom:1px solid var(--line)}
+  }
+
+  /* ---------- compact blocks ---------- */
+  .kadry{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .mini{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card);transition:background .25s,border-color .25s,transform .25s}
+  .mini:hover{background:var(--card-hover);border-color:rgba(255,255,255,.17);transform:translateY(-2px)}
+  .mini .mnum{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted-2);font-weight:600;margin-bottom:14px}
+  .mini h3{font-size:17.5px;line-height:1.3;letter-spacing:-.015em;margin:0 0 9px}
+  .mini p{margin:0 0 16px;font-size:14.5px;color:var(--muted);line-height:1.55}
+  .mini .chip{display:inline-block;font-size:12px}
+  .mini .chips{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+
+  .award{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#FFD9A0;border:1px solid rgba(255,190,90,.32);background:rgba(255,176,60,.12);border-radius:999px;padding:5px 12px;margin-bottom:16px;width:fit-content}
+  .effect{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:#A9DCC4}
+  .effect b{color:#D6F1E3;font-weight:600}
+  .mini-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .mini-left{display:flex;align-items:center;gap:10px}
+  .mini-top .logo{height:34px;min-width:34px;padding:0 10px;border-radius:10px;gap:7px}
+  .mini-top .logo svg{width:16px;height:16px}
+  .mini-top .logo .num{font-size:10.5px;letter-spacing:.06em}
+  .mini-top .mnum{margin-bottom:0}
+  .mini-top .award{margin-bottom:0;font-size:11.5px;padding:4px 10px;white-space:nowrap}
+  .mini.wide2{grid-column:span 2}
+  .mini.wide2 p{max-width:88ch}
+
+  .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .edu-item{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
+  .edu-item .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .edu-item .big span{color:var(--accent-2);font-size:17px}
+  .edu-item h3{font-size:16.5px;margin:12px 0 6px;letter-spacing:-.01em}
+  .edu-item p{margin:0;font-size:14.5px;color:var(--muted)}
+  .edu-item.no-num h3{margin-top:0}
+
+  .two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:start}
+  .pub{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .pub:first-of-type{padding-top:0}
+  .pub .yr{font-size:13px;font-weight:700;color:var(--accent-2);letter-spacing:.04em;padding-top:3px;white-space:nowrap}
+  .pub b{display:block;font-size:15.5px;font-weight:600;margin-bottom:4px}
+  .pub span{font-size:14px;color:var(--muted);line-height:1.5}
+  .quals{display:flex;flex-wrap:wrap;gap:9px}
+  .qual{font-size:13.5px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#CDD5E8}
+  .aside-note{margin-top:22px;font-size:13px;color:var(--muted-2);line-height:1.55}
+
+  @media (max-width:980px){
+    .kadry{grid-template-columns:repeat(2,1fr)}
+    .two-col{grid-template-columns:1fr;gap:38px}
+  }
+  @media (max-width:820px){
+    .kadry,.edu{grid-template-columns:1fr}
+    .mini.wide2{grid-column:auto}
+  }
+
+  .about-extra{display:grid;grid-template-columns:1fr .82fr;gap:56px;margin-top:64px;padding-top:56px;border-top:1px solid var(--line);align-items:start}
+  .block-title{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600;margin:0 0 24px}
+  .comp-group{margin-bottom:22px}
+  .comp-group:last-child{margin-bottom:0}
+  .comp-group h4{font-size:15px;margin:0 0 10px;color:var(--text);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag2{font-size:13px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#C9D2E8}
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:10px;width:1px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:24px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 3px #070A14}
+  .tl-year{font-size:12.5px;color:var(--accent-2);font-weight:700;letter-spacing:.04em}
+  .tl-role{font-size:15px;font-weight:600;margin:5px 0 3px;line-height:1.35}
+  .tl-org{font-size:14px;color:var(--muted);line-height:1.45}
+  .tl-res{font-size:13.5px;color:#8A94AD;line-height:1.5;margin-top:6px;max-width:70ch}
+  @media (max-width:1100px){
+    .vcard .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:980px){.about-extra{grid-template-columns:1fr;gap:40px;margin-top:48px;padding-top:40px}.hero-grid{grid-template-columns:1fr;gap:32px;margin-bottom:36px}.hero-photo{justify-content:flex-start;margin-top:0}.hero-photo img{max-width:320px}}
+  @media (max-width:520px){
+    .kpi{grid-template-columns:1fr}
+    .kpi-item{padding:22px}
+    .wrap{padding:0 18px}
+    .vcard{padding:18px 20px}
+    .vcard .facts{grid-template-columns:1fr;gap:0}
+    .vcard .facts li{display:block;padding:9px 0}
+    .vcard .facts li:last-child{grid-column:auto}
+    .vcard .facts .lbl{display:block;white-space:normal;margin-bottom:3px}
+    .vcard .facts .val{text-align:left;font-size:14px}
+    .hero-tag{font-size:12.5px;padding:9px 14px;gap:6px}
+    .hero-tag .sep{display:none}
+    .hero-tag .role{display:block}
+  }
+
+  /* ---------- разделители между секциями ---------- */
+  .sec + .sec{padding-top:0}
+  .sec + .sec > .wrap{border-top:1px solid var(--line);padding-top:52px}
+  @media (max-width:820px){
+    .sec + .sec > .wrap{padding-top:38px}
+  }
+  @media (max-width:520px){
+    .sec + .sec > .wrap{padding-top:38px}
+  }
+
+  /* ---------- PDF / печать без потери стилей ---------- */
+  @media print{
+    @page{size:1440px 2040px;margin:0}
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    html,body{background:#070A14 !important}
+    .bg-fx{position:absolute}
+    header{position:absolute}
+    .js .reveal{opacity:1 !important;transform:none !important}
+    .hero{padding-top:110px}
+    .case,.mini,.product,.stack-card,.dir,.rec,.edu-card,.tl-item,.kpi-item,.vcard{break-inside:avoid}
+    .sec-head{break-after:avoid}
+    a{text-decoration:none}
+  }
+  /* ================= THEME: BLACK (по референсу black.jpeg) ================= */
+  :root{
+    --bg:#0E0E0E;
+    --bg-soft:#141414;
+    --card:rgba(255,255,255,.026);
+    --card-hover:rgba(255,255,255,.05);
+    --line:rgba(255,255,255,.085);
+    --text:#F2F2F2;
+    --muted:#8B8B8B;
+    --muted-2:#5F5F5F;
+    --accent:#6FE3DB;
+    --accent-2:#6FE3DB;
+    --grad:linear-gradient(115deg,#6FE3DB,#57C9C2);
+    --radius:4px;
+  }
+  body{background:var(--bg);letter-spacing:-.005em}
+  ::selection{background:rgba(111,227,219,.28)}
+
+  .bg-fx::before{opacity:.22}
+  .orb-1{background:#2E2E2E;opacity:.5}
+  .orb-2{background:#232323;opacity:.45}
+  .orb-3{background:#2A2A2A;opacity:.4}
+
+  /* nav */
+  header{background:rgba(14,14,14,.55)}
+  header.scrolled{background:rgba(14,14,14,.9);border-bottom-color:var(--line)}
+  .brand{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600}
+  .brand-mark{border-radius:2px;background:none;border:1px solid var(--accent);color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.06em}
+  .nav-links{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;gap:34px}
+  .nav-links a{color:#9C9C9C}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{
+    border-radius:2px;border-color:rgba(111,227,219,.45);color:var(--accent);
+    text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;font-weight:600;
+    background:transparent;padding:11px 22px;
+  }
+  .nav-cta:hover{background:rgba(111,227,219,.1);border-color:var(--accent)}
+
+  /* hero */
+  .hero-tag{
+    border-radius:2px;background:transparent;border-color:rgba(255,255,255,.12);
+    font-size:12px;letter-spacing:.06em;color:#9C9C9C;padding:9px 16px;
+  }
+  .hero-tag .name{color:var(--text);letter-spacing:.04em}
+  .hero-tag .sep{color:var(--accent)}
+  h1{font-weight:700;letter-spacing:-.025em;line-height:1.06}
+  .grad-text{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+  .lead{font-size:16.5px;line-height:1.7;color:#9A9A9A;max-width:58ch}
+  .lead strong{color:#E6E6E6;font-weight:600}
+
+  /* buttons */
+  .btn{
+    border-radius:2px;text-transform:uppercase;letter-spacing:.14em;
+    font-size:11.5px;font-weight:600;padding:15px 30px;
+  }
+  .btn-primary{
+    background:transparent;color:var(--accent);border:1px solid var(--accent);
+    box-shadow:none;
+  }
+  .btn-primary:hover{background:rgba(111,227,219,.1);transform:none;box-shadow:none}
+  .btn-ghost{border:1px solid rgba(255,255,255,.22);background:transparent;color:#D8D8D8}
+  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.38)}
+
+  /* vcard + kpi */
+  .vcard{
+    border-radius:2px;border-color:var(--line);background:#141414;
+  }
+  .vcard .facts .lbl{color:#6E6E6E;letter-spacing:.14em}
+  .vcard .facts .val{color:#E8E8E8;font-weight:500}
+  .kpi{border-radius:2px;border-color:var(--line)}
+  .kpi-item{background:#141414}
+  .kpi-num{font-weight:600;letter-spacing:-.02em}
+  .kpi-num span{color:var(--accent);font-weight:500}
+  .kpi-label{color:#8B8B8B;font-size:12.5px}
+
+  /* section heads */
+  .sec-tag{color:var(--accent);letter-spacing:.22em;font-size:10.5px;font-weight:500;margin-bottom:18px}
+  h2{font-weight:700;letter-spacing:-.022em}
+  .sec-head p{color:#8F8F8F;font-size:16px;line-height:1.65}
+
+  /* cards: плоские панели с волосяной рамкой */
+  .dir,.case,.product,.mini,.stack-card,.rec,.contact,.edu-card{
+    border-radius:2px !important;border-color:var(--line) !important;
+    background:#141414 !important;box-shadow:none !important;
+  }
+  .dir:hover,.case:hover,.product:hover,.mini:hover{
+    border-color:rgba(255,255,255,.18) !important;transform:none !important;
+    background:#191919 !important;
+  }
+  .case::after{display:none}
+  .case h3,.dir h3,.mini h3,.product h3{font-weight:600;letter-spacing:-.012em}
+  .dir p,.case p,.mini p,.product-body p{color:#8C8C8C;font-size:15px;line-height:1.65}
+  .dir p.dir-lead{color:#DCDCDC;border-bottom-color:var(--line);font-weight:500}
+
+  /* плашка-логотип */
+  .logo{
+    border-radius:2px;background:transparent;border:1px solid rgba(255,255,255,.14);
+    height:42px;padding:0 12px;
+  }
+  .logo .num{color:#7A7A7A;font-weight:500;letter-spacing:.12em}
+  .logo svg{width:20px;height:20px}
+  .mini-top .logo{height:34px;padding:0 9px}
+
+  /* теги, чипы, награды */
+  .tag{border-radius:2px;background:transparent;border-color:rgba(255,255,255,.12);color:#ADADAD;letter-spacing:.14em}
+  .chip{border-radius:2px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#C4C4C4}
+  .chip.violet{background:rgba(111,227,219,.07);border-color:rgba(111,227,219,.24);color:#9DE6E0}
+  .award{
+    border-radius:2px;background:rgba(111,227,219,.06);border-color:rgba(111,227,219,.32);
+    color:#9DE6E0;letter-spacing:.08em;font-weight:500;
+  }
+  .tag2{border-radius:2px;background:transparent;border-color:rgba(255,255,255,.1);color:#B5B5B5}
+
+  /* визуалы продуктов — нейтральный градиент вместо цветных */
+  .product-visual.p1,.product-visual.p2,.product-visual.p3,.product-visual.p4{
+    background:radial-gradient(120% 120% at 50% 0%,#262626 0%,#191919 55%,#101010 100%);
+  }
+  .product-visual{border-color:var(--line)}
+  .product-visual .pv-title{letter-spacing:.02em}
+  .product-visual .hex{opacity:.25}
+
+  /* иконки направлений */
+  .dir-icon{background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:2px}
+  .dir-icon svg{stroke:var(--accent)}
+  .stack-card h4{color:var(--accent);letter-spacing:.16em;font-size:12px;font-weight:500}
+
+  /* списки и таймлайн */
+  .plist li{color:#B5B5B5}
+  .plist li::before{background:var(--accent);border-radius:0;width:6px;height:6px;top:9px}
+  .tl::before{background:rgba(255,255,255,.1)}
+  .rec li::before{content:"";width:5px;height:5px;background:var(--accent);top:9px;font-size:0}
+  .rec h3{font-weight:600}
+  .rec li{color:#8C8C8C}
+  .rec li b{color:#E6E6E6;font-weight:600}
+
+  /* контакт */
+  .contact{background:#141414 !important;padding:64px 48px}
+  .contact h2{margin-bottom:16px}
+  .contact p{color:#8C8C8C}
+  .contact-links .btn{border-radius:2px}
+  .contact-meta{color:#6E6E6E;letter-spacing:.1em}
+
+  footer{border-top-color:var(--line);margin-top:72px}
+  .foot{color:#6E6E6E;letter-spacing:.04em}
+
+  .sec + .sec > .wrap{border-top-color:rgba(255,255,255,.07)}
+
+  /* портрет в цвете */
+  .hero-photo img{filter:none}
+  @media (max-width:520px){
+    h1{font-size:34px;line-height:1.1}
+    .lead{font-size:15.5px;line-height:1.65}
+    .sec-tag{letter-spacing:.18em}
+  }
+  @media print{
+    html,body{background:#0E0E0E !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fx"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">КП</span>
+      <span>Кирилл Поляков</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">Обо мне</a>
+      <a href="#directions">Направления</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#kadry">Кадры</a>
+      <a href="#projects">Проекты</a>
+      <a href="#expertise">Экспертиза</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Связаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-tag reveal">
+        <span class="name">Кирилл Поляков</span>
+        <span class="sep">·</span>
+        <span class="role">Эксперт в ИТ, стратегическом менеджменте и образовании</span>
+      </div>
+      <div class="hero-grid">
+      <div class="hero-copy">
+      <h1 class="reveal">Продукты, <span class="grad-text">которые работают</span> каждый день</h1>
+      <p class="lead reveal">
+        Строю цифровые продукты для бизнеса, государства и образования: <strong>сервисы на данных и ИИ,</strong>
+        региональные платформы и цифровая трансформация, финансовые системы,
+        средства защиты информации. Соединяю продуктовую логику, архитектуру
+        и управление командами: от экспертизы и требований до внедрения и измеримого эффекта.
+      </p>
+      </div>
+        <div class="hero-photo reveal">
+          <img src="assets/kirill-hero3-grey.png" alt="Кирилл Поляков">
+        </div>
+      </div>
+      <div class="vcard reveal">
+        <ul class="facts">
+          <li><span class="lbl">Опыт</span><span class="val">20 лет в ИТ</span></li>
+          <li><span class="lbl">Базовое образование</span><span class="val">Инженер-программист, РГРТУ</span></li>
+          <li><span class="lbl">Город</span><span class="val">Рязань</span></li>
+          <li><span class="lbl">Формат</span><span class="val">Проекты, консалтинг, экспертиза</span></li>
+          <li><span class="lbl">Дополнительно</span><span class="val">Руководитель проектов в области ИИ, юрист в области гражданского права</span></li>
+        </ul>
+      </div>
+      <div class="kpi reveal">
+        <div class="kpi-item">
+          <div class="kpi-num">15<span>+</span></div>
+          <div class="kpi-label">продуктов и проектов в промышленной эксплуатации</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">20</div>
+          <div class="kpi-label">распределённых команд в управлении</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">500<span>+</span></div>
+          <div class="kpi-label">организаций-заказчиков в интеграционных проектах</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-num">3000<span>+</span></div>
+          <div class="kpi-label">обученных студентов и специалистов</div>
+        </div>
+      </div>
+      <div class="actions hero-actions reveal">
+        <a class="btn btn-primary" href="#cases">Смотреть кейсы</a>
+        <a class="btn btn-ghost" href="#contact">Обсудить проект</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Обо мне</div>
+        <h2>От преподавателя до руководителя ИТ-направления</h2>
+        <p>Вуз → регион → ИТ-продукт: 20 лет одной линии.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Начало карьеры - академическая среда: <strong>от преподавателя до проректора</strong>, реинжиниринг
+            процессов, информационно-аналитические системы, качество образования. Параллельно —
+            консалтинг и небольшие проекты с коллегами и студентами. Дальше - департамент реализации
+            проектов цифровой трансформации региона, цифровизация ЖКХ и платёжные сервисы,
+            информационная безопасность.
+          </p>
+          <p>
+            Сейчас <strong>руковожу филиалом</strong> компании-разработчика средств информационной безопасности.
+            Направления: встраиваемая криптография, защищённые коммуникационные приложения. Отвечаю
+            за сценарии применения встраиваемых СКЗИ в отраслях, оценку клиентской ценности,
+            развитие продуктовой линейки и сервисов для технологических партнёров.
+          </p>
+          <p>
+            Отдельная линия - <strong>средства для улучшения внутренних процессов с применением
+            искусственного интеллекта</strong>: анализаторы, ассистенты и роботы.
+          </p>
+          <p>
+            Но академическая деятельность осталась: на текущий момент я действующий
+            <strong>преподаватель-эксперт</strong> и реализую направления сотрудничества - согласование
+            учебных программ с вузами, подготовку преподавателей, интеграцию продуктовых проектов
+            в образовательные программы. Так отрасль получает готовых специалистов.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-extra">
+        <div class="reveal">
+          <h3 class="block-title">Домены и инструменты</h3>
+      <div class="stack-grid">
+        <div class="stack-card reveal">
+          <h4>Данные и ИИ</h4>
+          <div class="tags">
+            <span class="tag2">Data Management</span>
+            <span class="tag2">Data Analytics</span>
+            <span class="tag2">Big Data</span>
+            <span class="tag2">Machine Learning</span>
+            <span class="tag2">Applied AI</span>
+            <span class="tag2">Statistical Analysis</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <h4>Инженерия</h4>
+          <div class="tags">
+            <span class="tag2">System Architecture</span>
+            <span class="tag2">Distributed Systems</span>
+            <span class="tag2">API &amp; Integrations</span>
+            <span class="tag2">DevOps</span>
+            <span class="tag2">High-Load Systems</span>
+            <span class="tag2">Microservices</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <h4>Безопасность</h4>
+          <div class="tags">
+            <span class="tag2">Cryptography</span>
+            <span class="tag2">Embedded Security</span>
+            <span class="tag2">Network Security</span>
+            <span class="tag2">Secure Communications</span>
+            <span class="tag2">Regulatory Compliance</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <h4>Управление</h4>
+          <div class="tags">
+            <span class="tag2">Project Management</span>
+            <span class="tag2">Product Management</span>
+            <span class="tag2">Portfolio Management</span>
+            <span class="tag2">Budgeting</span>
+            <span class="tag2">Team Building</span>
+            <span class="tag2">Vendor Management</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <h4>Образование</h4>
+          <div class="tags">
+            <span class="tag2">Learning Design</span>
+            <span class="tag2">LMS</span>
+            <span class="tag2">E-Learning</span>
+            <span class="tag2">Gamification</span>
+            <span class="tag2">Competency Assessment</span>
+            <span class="tag2">Academic Partnerships</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <h4>Финансы и платежи</h4>
+          <div class="tags">
+            <span class="tag2">Payments</span>
+            <span class="tag2">Billing</span>
+            <span class="tag2">Settlement Systems</span>
+            <span class="tag2">Real-time Processing</span>
+            <span class="tag2">Financial Integrations</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <h4>Регулирование</h4>
+          <div class="tags">
+            <span class="tag2">Public Sector</span>
+            <span class="tag2">Digital Transformation</span>
+            <span class="tag2">Government Relations</span>
+            <span class="tag2">IT Policy</span>
+            <span class="tag2">Regional Development</span>
+            <span class="tag2">Stakeholder Management</span>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="block-title">Опыт</h3>
+          <div class="tl">
+            <div class="tl-item">
+              <div class="tl-year">2025 - н. в.</div>
+              <div class="tl-role">Руководитель филиала</div>
+              <div class="tl-org">Компания-разработчик средств информационной безопасности</div>
+              <div class="tl-res">Встраиваемые СКЗИ, защищённые коммуникации, продуктовая линейка и сервисы для технологических партнёров; внутренние ИИ-инструменты.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2024 - 2025</div>
+              <div class="tl-role">Начальник управления развития платёжных сервисов</div>
+              <div class="tl-org">Рязанская городская энергосбытовая компания</div>
+              <div class="tl-res">Платёжные и клиентские сервисы гарантирующего поставщика: доработка CRM под процессы, план цифровой трансформации, рост доли операций онлайн.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2022 - 2023</div>
+              <div class="tl-role">Заместитель директора по информационным технологиям</div>
+              <div class="tl-org">Региональный вычислительный центр</div>
+              <div class="tl-res">ИТ-контур расчётного центра: интеграции, надёжность и развитие сервисов для абонентов и поставщиков.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2018 - 2022</div>
+              <div class="tl-role">Руководитель департамента реализации проектов</div>
+              <div class="tl-org">АНО «Цифровой регион»</div>
+              <div class="tl-res">Портфель проектов цифровой трансформации региона: «Фабрика цифровых решений», «Карта ИТ-ресурсов», размещение бригад скорой помощи с АСИ, единый расчётный центр ЖКХ.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2013 - 2018</div>
+              <div class="tl-role">Заместитель заведующего Центром оценки качества образования</div>
+              <div class="tl-org">РИРО · Региональный центр обработки информации</div>
+              <div class="tl-res">Цифровизация государственной итоговой аттестации: электронная передача данных во всех ППЭ; 5-е место региона в рейтинге ЕГЭ по итогам 2018 года.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-year">2009 - 2016</div>
+              <div class="tl-role">Преподаватель, старший преподаватель, проректор в системе высшего образования</div>
+              <div class="tl-org">МЭСИ · РГРТУ · ВШЭ · РИБиУ</div>
+              <div class="tl-res">Система менеджмента качества и карта процессов вуза, программы с ИТ-компаниями; выпускники «Прикладной информатики» работают в Яндексе, СберТехе, Mail.ru, «Лаборатории Касперского».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DIRECTIONS -->
+  <section class="sec" id="directions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Направления</div>
+        <h2>Что я беру на себя</h2>
+        <p>Четыре зоны ответственности, в которых результат зависит не от отдельной технологии, а от связки продукта, процессов и команды.</p>
+      </div>
+      <div class="dirs">
+        <article class="dir reveal">
+          <div class="dir-head"><div class="dir-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6FE3DB" stroke-width="1.7"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg></div><h3>Цифровой консалтинг</h3></div>
+          <p class="dir-lead">Процессы переведены в цифру, выбраны ключевые технологии и метрики, результат и эффект измеряются.</p>
+          <p>Аудит процессов, карта ключевых процессов, показатели эффективности, план трансформации и рост доли операций, выполняемых онлайн.</p>
+        </article>
+        <article class="dir reveal">
+          <div class="dir-head"><div class="dir-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6FE3DB" stroke-width="1.7"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Продукт и бизнес-архитектура</h3></div>
+          <p class="dir-lead">Продуктовая линейка и архитектура, готовые к нагрузке и решению всех задач, даже скрытых на первый взгляд.</p>
+          <p>Формирование продуктовой линейки, сценарии применения, требования, архитектура систем, интеграции через открытый API и высоконагруженные транзакционные сервисы.</p>
+        </article>
+        <article class="dir reveal">
+          <div class="dir-head"><div class="dir-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6FE3DB" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11a3 3 0 100-6"/><path d="M18 20c0-2.5-1-4.3-2.6-5.4"/></svg></div><h3>Команды и проекты</h3></div>
+          <p class="dir-lead">Команда собрана, сроки и бюджет понятны и прозрачны.</p>
+          <p>Планирование и бюджетирование, найм и формирование команд, управление распределённой разработкой, контроль подрядчиков и прозрачная отчётность.</p>
+        </article>
+        <article class="dir reveal">
+          <div class="dir-head"><div class="dir-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6FE3DB" stroke-width="1.7"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></div><h3>Образование и экспертиза</h3></div>
+          <p class="dir-lead">Программы соответствуют требованиям рынка и повышают востребованность выпускников.</p>
+          <p>Дистанционные программы, LMS и игровые механики, академическое партнёрство с вузами, экспертиза образовательных программ и оценка компетенций.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="sec" id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Кейсы</div>
+        <h2>Проекты с измеримым результатом</h2>
+        <p>От платформы, которая собирает проекты, - к системам, которые работают каждый день.</p>
+      </div>
+      <div class="cases">
+
+        <article class="case reveal">
+          <div class="case-top"><div class="case-left"><span class="logo"><span class="num">01</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V9l5 3V9l5 3V7h4v14"/><path d="M7 17h1M11 17h1M15 17h1"/></svg></span></div><span class="tag">Регион · Трансформация</span></div>
+          <h3>Фабрика цифровых решений</h3>
+          <p>
+            Экспертная платформа проектов цифровой трансформации: экспертиза проекта и подбор в регионе
+            ресурсов для его реализации - компаний, специалистов и готовых решений. Приоритетные
+            направления выбраны форсайтом: облака, BI и региональное управление, информационная
+            безопасность, ИТ в образовании. Следующий шаг после «Школы CDO».
+          </p>
+          <div class="chips">
+            <span class="chip">40+ заявок на проекты</span>
+            <span class="chip">25 компаний-исполнителей</span>
+            <span class="chip">12 проектов до пилота</span>
+            <span class="chip violet">4 вуза-партнёра</span>
+          </div>
+          <div class="effect"><b>Эффект:</b> подбор исполнителей занимает недели вместо месяцев, деньги остаются в регионе.</div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-top"><div class="case-left"><span class="logo"><span class="num">02</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3L3 5.5v15L9 18l6 3 6-2.5v-15L15 6 9 3z"/><path d="M9 3v15M15 6v15"/></svg></span></div><span class="tag">Регион · ИТ-рынок</span></div>
+          <h3>Карта ИТ-ресурсов Рязанской области</h3>
+          <p>
+            Витрина проектов и биржа заказов: портал для участников ИТ-кластеров
+            и кластеров радиоэлектроники. В карточке участника - его проекты, возможности, которыми он
+            готов делиться с партнёрами, и потребности, с которыми нужна помощь; регистрация
+            и самостоятельное заполнение профиля. Кооперационные цепочки вместо справочника компаний.
+          </p>
+          <div class="chips">
+            <span class="chip">6 направлений ИТ</span>
+            <span class="chip">20+ компаний на старте</span>
+            <span class="chip violet">Кооперационные цепочки</span>
+          </div>
+          <div class="effect"><b>Эффект:</b> заказ и исполнитель находят друг друга без посредников внутри своего региона.</div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-top"><div class="case-left"><span class="logo"><span class="num">03</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span><span class="award">★ Data Award 2022</span></div><span class="tag">ИИ · Социальная сфера</span></div>
+          <h3>Оптимизация размещения бригад скорой помощи</h3>
+          <p>
+            Проект совместно с Агентством стратегических инициатив: модель размещения экипажей на основе
+            данных. Решение стало лауреатом премии «Data Award 2022» за реализацию социально значимых
+            инициатив на основе данных.
+          </p>
+          <div class="chips">
+            <span class="chip">−12% времени ожидания</span>
+            <span class="chip">Совместно с АСИ</span>
+            <span class="chip violet">Машинное обучение</span>
+          </div>
+          <div class="effect"><b>Эффект:</b> бригады стоят там, где спрос, - ожидание сокращается, нагрузка распределяется ровнее.</div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-top"><div class="case-left"><span class="logo"><span class="num">04</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg></span></div><span class="tag">ЖКХ · Финансы</span></div>
+          <h3>Единый расчётный центр Рязанской области</h3>
+          <p>
+            Более 400 организаций в одной системе информационного обмена характеристиками и финансовыми
+            данными. Построена экосистема сервисов с расчётами в режиме реального времени: платёжный фрейм,
+            личные кабинеты потребителя и поставщика, мобильное приложение и прокси-API для партнёров.
+            Переработано более 70% коробочных процессов и сценариев.
+          </p>
+          <div class="chips">
+            <span class="chip">400+ организаций</span>
+            <span class="chip">70% процессов</span>
+            <span class="chip">real-time расчёты</span>
+            <span class="chip violet">Открытый API</span>
+          </div>
+          <div class="effect"><b>Эффект:</b> платёж зачисляется сразу, сверка идёт без ручного труда, новые каналы оплаты подключаются через API.</div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-top"><div class="case-left"><span class="logo"><span class="num">05</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L5 14h6l-1 7.5 8-11.5h-6l1-7.5z"/></svg></span></div><span class="tag">Энергетика · Клиентские сервисы</span></div>
+          <h3>Развитие клиентских сервисов в энергосбыте</h3>
+          <p>
+            Управление развитием клиентских сервисов в компании, совмещающей функции гарантирующего
+            поставщика и платёжного агента: интеграция и доработка CRM под бизнес-процессы, подготовка
+            плана цифровой трансформации и рост доли операций, выполняемых онлайн.
+          </p>
+          <div class="chips">
+            <span class="chip">60% процессов переработано</span>
+            <span class="chip">+30% операций онлайн</span>
+            <span class="chip violet">CRM под процессы</span>
+          </div>
+          <div class="effect"><b>Эффект:</b> меньше обращений в офис, быстрее платежи, прозрачная история по лицевому счёту.</div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-top"><div class="case-left"><span class="logo"><span class="num">06</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8.5 8.5h7M8.5 12h4.5"/><path d="M9 16.5l1.8 1.8 3.6-3.6"/></svg></span></div><span class="tag">Государство · Экзамены</span></div>
+          <h3>Цифровизация государственной итоговой аттестации</h3>
+          <p>
+            2016–2018: перевод аттестационной кампании в цифровой вид - передача данных в электронной
+            форме во всех пунктах проведения экзамена. По итогам 2018 года Рязанская область вышла
+            на 5-е место в общем рейтинге проведения ЕГЭ по стране.
+          </p>
+          <div class="chips">
+            <span class="chip">5-е место в РФ</span>
+            <span class="chip">100% ППЭ</span>
+            <span class="chip violet">2016–2018</span>
+          </div>
+          <div class="effect"><b>Эффект:</b> результаты передаются электронно - без бумажного оборота и ручного ввода, кампания проходит без сбоев.</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KADRY -->
+  <section class="sec" id="kadry">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Кадры для цифровой экономики</div>
+        <h2>Кадры: платформы и сервисы</h2>
+        <p>Проекты АНО «Цифровой регион»: оценка компетенций, обучение и вовлечение молодёжи. Четыре из пяти - победители и призёры «ПРОФ-IT».</p>
+      </div>
+      <div class="kadry">
+
+        <article class="mini reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">01</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.4"/><path d="M4 20c0-3.3 2.7-6 6-6 1.4 0 2.7.5 3.7 1.3"/><path d="M15 16.5l2 2 4-4"/></svg></span></div></div>
+          <h3>Кадры Рязанской области</h3>
+          <p>Виртуальный ассесмент-центр: независимая оценка собственной квалификации, диагностика компетенций граждан.</p>
+          <div class="chips"><span class="chip">2 000 прохождений оценки</span><span class="chip">18 компетенций</span></div>
+        </article>
+
+        <article class="mini reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">02</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></span></div><span class="award">★ ПРОФ-IT 2020 · призёр</span></div>
+          <h3>Дети.Digital</h3>
+          <p>Платформа цифровых учебно-методических комплексов: виртуальные лаборатории, учебники и тренажёры для поддержки талантливых детей.</p>
+          <div class="chips"><span class="chip">60 учебных комплексов</span><span class="chip">2 500 школьников</span></div>
+        </article>
+
+        <article class="mini reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">03</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7.5" r="3"/><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15 20c0-2.4 1.2-4.2 3.4-4.8"/></svg></span></div><span class="award">★ ПРОФ-IT 2019 · 3 место</span></div>
+          <h3>Дети учат</h3>
+          <p>Сервис вовлечения граждан в цифровые услуги: школьники обучают взрослых работе с электронными формами и государственными сервисами.</p>
+          <div class="chips"><span class="chip">60 школ</span><span class="chip">4 500 взрослых</span></div>
+        </article>
+
+        <article class="mini reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">04</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1z"/></svg></span></div><span class="award">★ ПРОФ-IT 2021 · 3 место</span></div>
+          <h3>Профград</h3>
+          <p>Профориентационная игра: семь локаций, в которых ребёнок погружается в специфику разных профессий и понимает, что ему действительно нравится.</p>
+          <div class="chips"><span class="chip">7 локаций</span><span class="chip">3 000 школьников</span></div>
+        </article>
+
+        <article class="mini wide2 reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">05</span><svg viewBox="0 0 24 24" stroke="#6FE3DB" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.6 3 3.8 6.1 3.8 9.2L12 14.6 8.2 11.7c0-3.1 1.2-6.2 3.8-9.2z"/><path d="M8.2 11.7L6 18.5l4-1.8M15.8 11.7L18 18.5l-4-1.8"/></svg></span></div><span class="award">★ ПРОФ-IT 2023 · 1 место</span></div>
+          <h3>Хочу в ИТ</h3>
+          <p>Платформа выявления и сборки проектных команд молодёжи: витрина стартапов, акселераторы, конкурсы и хакатоны для задач реального сектора. Победитель «ПРОФ-IT» в номинации «Образование».</p>
+          <div class="chips"><span class="chip">1 690 пользователей</span><span class="chip">24 проектные команды</span></div>
+        </article>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Текущие проекты</div>
+        <h2>Над чем работаю сейчас</h2>
+        <p>Сервисы, которые проектирую и развиваю сейчас: методология, расчёт, интерфейс - с понятными границами применимости.</p>
+      </div>
+      <div class="products">
+
+        <article class="product reveal">
+          <div class="product-visual p1">
+            <div class="hex"></div>
+            <div class="pv-title">Оценка эффективности<br>команды</div>
+            <div class="pv-sub">10 минут → 100 выводов</div>
+          </div>
+          <div class="product-body">
+            <p>
+              Замер командных практик на данных, а не на мнениях: 50 наблюдаемых утверждений,
+              семь–десять минут на заполнение, единый отчёт на команду.
+            </p>
+            <ul class="plist">
+              <li>Статистика считается правилами - модель к расчётам не допускается</li>
+              <li>Радар, приоритеты и повестка ретро с числами</li>
+              <li>Динамика между раундами по блокам практик</li>
+              <li>Отдельно показаны размытость и раскол мнений</li>
+            </ul>
+            <div class="pnote">AI-режим пишет текст поверх готовых чисел. Возможна работа в статистическом режиме</div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-visual p2">
+            <div class="hex"></div>
+            <div class="pv-title">Быстрый чекап<br>информационной безопасности</div>
+            <div class="pv-sub">Анкета → анализ → отчёт</div>
+          </div>
+          <div class="product-body">
+            <p>
+              Сервис подбора средств защиты: анкета из пяти блоков, автоматический анализ уязвимостей
+              с критичностью и отчёт с приоритетами и дорожной картой.
+            </p>
+            <ul class="plist">
+              <li>Пять блоков: корпоративная и промышленная части, требования регуляторов</li>
+              <li>Каталог продуктов обновляется вместе с линейкой</li>
+              <li>78% проблем закрывается рекомендациями каталога</li>
+              <li>Аналитика по отраслям: КИИ, АСУ ТП, целостность, каналы связи, ПДн</li>
+            </ul>
+            <div class="pnote">Отчёт для службы безопасности, опора для эксперта и база обращений с аналитикой - для производителя.</div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-visual p3">
+            <div class="hex"></div>
+            <div class="pv-title">Ассистент<br>системного аналитика</div>
+            <div class="pv-sub">Правила · Три роли · Отчёт</div>
+          </div>
+          <div class="product-body">
+            <p>
+              Локальное приложение для проверки требований к ПО до того, как в них начнут вчитываться
+              люди: формальные правила находят неясности раньше разработки и тестирования.
+            </p>
+            <ul class="plist">
+              <li>Ввод текстом, файлом или ссылкой; разбор на пункты с сохранением исходных ID</li>
+              <li>Три уровня строгости - «Лояльный», «Строгий», «Эксперт» - меняют вес правил</li>
+              <li>Семь критериев качества и список запрещённых формулировок с вариантом переформулировки</li>
+              <li>Взгляд трёх ролей параллельно: архитектор, разработчик, QA</li>
+              <li>Отчёт с оценками, критичностью и пробелами в критериях приёмки; печать и PDF</li>
+            </ul>
+            <div class="pnote">Оценка считает формулировки, а не бизнес-ценность требования.</div>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-visual p4">
+            <div class="hex"></div>
+            <div class="pv-title">Встраивание СКЗИ</div>
+            <div class="pv-sub">Криптография в продуктах</div>
+          </div>
+          <div class="product-body">
+            <p>
+              Встраиваемая криптография в приложения, промышленные системы и каналы связи: подбор
+              сценариев применения, совместимость с инфраструктурой заказчика, требования регуляторов.
+            </p>
+            <ul class="plist">
+              <li>Криптобиблиотеки в приложениях и АСУ ТП</li>
+              <li>NGFW и защищённые коммуникационные приложения</li>
+              <li>Отраслевые сценарии: КИИ, промышленность, транспорт, ЖКХ</li>
+              <li>Оценка клиентской ценности и планирование развития продукта</li>
+            </ul>
+            <div class="pnote">Направление текущей работы: 15+ проектов по средствам защиты информации.</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="sec" id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Образование</div>
+        <h2>Преподавание и академическая работа</h2>
+        <p>Отдельная линия, а не бизнес-кейсы: подготовка специалистов, методики и внутренние процессы вуза.</p>
+      </div>
+      <div class="edu">
+
+        <article class="edu-item reveal">
+          <div class="big">3000<span>+</span></div>
+          <h3>Подготовка госслужащих и руководителей</h3>
+          <p>Дистанционные программы для специалистов из Ханты-Мансийского автономного округа, Ростовской, Калининградской, Орловской, Пермской и других регионов.</p>
+        </article>
+
+        <article class="edu-item reveal">
+          <div class="big">150<span>+</span></div>
+          <h3>Выпускники «Прикладной информатики»</h3>
+          <p>Трудоустроены в Яндекс, СберТех, Mail.ru, «Лабораторию Касперского» и другие ИТ-компании России.</p>
+        </article>
+
+        <article class="edu-item no-num reveal">
+          <h3>Преподавание в МЭСИ, 2009–2016</h3>
+          <p>Корпоративные информационные системы, логистика, теория систем и системный анализ, информатика и программирование; руководство дипломной практикой и работа в ГАК.</p>
+        </article>
+
+        <article class="edu-item no-num reveal">
+          <h3>Система менеджмента качества и процессы вуза</h3>
+          <p>Внедрение СМК, карта ключевых процессов и взвешенные показатели эффективности; партнёрства с EPAM, D-Link, BaseGroup Labs, «Промавтоматикой», «1С:Рарус», «Консультант+».</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="sec" id="expertise">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Признание и экспертиза</div>
+        <h2>Оценка результатов</h2>
+      </div>
+      <div class="rec-grid">
+        <div class="rec reveal">
+          <h3>Награды и благодарности</h3>
+          <ul>
+            <li>Благодарность Министра цифрового развития, связи и массовых коммуникаций РФ - <b>2022, 2023, 2024, 2025</b></li>
+            <li>Благодарность Министерства науки и высшего образования РФ - <b>2025</b></li>
+            <li>Лауреат премии <b>Data Award 2022</b> за социально значимые инициативы на основе данных</li>
+            <li>Победитель и призёр конкурса «ПРОФ-IT» - <b>2019, 2020, 2021, 2023</b></li>
+            <li>Благодарности Агентства стратегических инициатив и АНО «Цифровая экономика»</li>
+            <li>Благодарности Рязанской областной и городской Думы</li>
+          </ul>
+        </div>
+        <div class="rec reveal">
+          <h3>Экспертная работа</h3>
+          <ul>
+            <li>Эксперт ФГАНУ «Социоцентр» - документарная экспертиза программ развития вузов</li>
+            <li>Эксперт проекта <b>«Приоритет 2030»</b> - 2022, 2023</li>
+            <li>Эксперт проекта <b>«Передовые инженерные школы»</b> - 2022, 2023</li>
+            <li>Эксперт программы <b>«Цифровые кафедры»</b> - с 2022 года</li>
+            <li>Эксперт «Труба экспертов» Университета 2035 - 2025</li>
+            <li>Эксперт конкурса «Технологии кадрового суверенитета» на платформе «Смартека»</li>
+            <li>Участник рабочей группы «Кадры для цифровой экономики» АНО «Цифровая экономика»</li>
+            <li>Член Экспертного совета при Правительстве Рязанской области <b>(был)</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="sec" id="publications">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Наука и квалификации</div>
+        <h2>Публикации и подтверждённые компетенции</h2>
+      </div>
+      <div class="two-col">
+        <div class="reveal">
+          <div class="pub">
+            <span class="yr">2020</span>
+            <div><b>Монография «Компетентностный подход к формированию кадрового потенциала цифровой экономики»</b><span>Коллектив авторов</span></div>
+          </div>
+          <div class="pub">
+            <span class="yr">2019</span>
+            <div><b>Монография «Цифровая экономика: управление, бизнес, образование»</b><span>Коллектив авторов</span></div>
+          </div>
+          <div class="pub">
+            <span class="yr">2019</span>
+            <div><b>Developing key competencies in the digital economy for students in higher education</b><span>SPBPU IDE'19, ACM · Санкт-Петербург</span></div>
+          </div>
+          <div class="pub">
+            <span class="yr">2010–2015</span>
+            <div><b>Семь учебных пособий и методических указаний</b><span>Моделирование бизнес-процессов, Delphi и Lazarus, реинжиниринг процессов, требования к коду</span></div>
+          </div>
+          <div class="pub">
+            <span class="yr">—</span>
+            <div><b>Более 30 научных статей и тезисов, свидетельство о регистрации программы для ЭВМ</b><span>Публикации 2009–2020 годов, международные и межвузовские конференции</span></div>
+          </div>
+        </div>
+        <aside class="reveal">
+          <div class="quals">
+            <span class="qual">AI PM - руководитель проектов в области ИИ (2024)</span>
+            <span class="qual">Безопасность систем ИИ</span>
+            <span class="qual">Разработка беспилотных авиационных систем (2025)</span>
+            <span class="qual">Реестр высококвалифицированных руководителей цифровой трансформации</span>
+            <span class="qual">Сертифицированный специалист дистанционного образования</span>
+            <span class="qual">Профессиональная переподготовка: ГМУ, юриспруденция, менеджмент в образовании</span>
+          </div>
+          <p class="aside-note">Дипломы, сертификаты и благодарственные письма - по запросу.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>Обсудим проект или роль</h2>
+        <p>Цифровая трансформация, продукт, команда, экспертиза - расскажите задачу, и я скажу, чем могу помочь.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:kirill_postbox@mail.ru">kirill_postbox@mail.ru</a>
+          <a class="btn btn-ghost" href="tel:+79537390902">+7 953 739-09-02</a>
+        </div>
+        <div class="contact-meta">Рязань · готов к проектам и консультациям</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Кирилл Поляков</span>
+    <span>Цифровая трансформация · ИТ-продукты · Управление проектами</span>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 60) + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
